@@ -1,25 +1,21 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class EstacaoMeteorologica implements Sujeito {
+// Publicador: classe comum, sem interface própria
+public class EstacaoMeteorologica {
     private final List<Observador> observadores = new ArrayList<>();
     private double temperatura;
 
-    @Override
     public void inscrever(Observador obs) {
-        if (obs != null && !observadores.contains(obs)) {
-            observadores.add(obs);
-        }
+        observadores.add(obs);
     }
 
-    @Override
     public void desinscrever(Observador obs) {
         observadores.remove(obs);
     }
 
-    @Override
     public void notificarObservadores() {
-        for (Observador obs : new ArrayList<>(observadores)) {
+        for (Observador obs : observadores) {
             obs.atualizar(temperatura);
         }
     }
@@ -27,9 +23,5 @@ public class EstacaoMeteorologica implements Sujeito {
     public void setTemperatura(double novaTemp) {
         this.temperatura = novaTemp;
         notificarObservadores();
-    }
-
-    public double getTemperatura() {
-        return temperatura;
     }
 }
